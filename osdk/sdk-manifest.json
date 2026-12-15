@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-941-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9412",
+  "ontologySha256": "051e704bf655b918b1c6bd98d472de90b502fcb3ebb50b18b6cec83001934af4",
+  "ontologyMetadataSha256": "3990f33ba791c01ae68274d92c99a73efe336c8d4d4e5d1c0889ec7755c3aede",
+  "sdkTreeSha256": "eef7668455c2156e550e9f587c41c2ae1bb74923924b86a759ad0137c2eba1d3",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "840add6c4169a1998b48db2d2a4ed9d9c49eeb2c3d40e5f249142ef518abe878"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "57b0f3fcffc2a87df82614554a27a1a6fc97a7bf12d727cabaf88d1b8076f421"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fe2b7e1573751e64191e0cf919ba00029320c574f1e7f59729e07946dd196b06"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGovernancePolicy.ts",
+      "sha256": "f1b70c96ff821b1238464e071e47f2f0c374fddb465a5b9048a3e8bb61685407"
+    },
+    {
+      "path": "sdk/ontology/actions/completeJurisdictionAssessment.ts",
+      "sha256": "118fc02ca50de982c308996d3ca320b90015559c66b1fd033fa12956a6285036"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeDisciplinaryReferral.ts",
+      "sha256": "367dca26a94bd8dffd56d00314c34465726da344e16c40213001d35d57d089f0"
+    },
+    {
+      "path": "sdk/ontology/actions/issueCertification.ts",
+      "sha256": "5fa9e026bbd45f50ccab6ce08f6dded54d463c3491568bfcb18d07f17329b2df"
+    },
+    {
+      "path": "sdk/ontology/actions/screenEthicsComplaint.ts",
+      "sha256": "a8711ee4c55a49199350e7470f5bf8d7af9693d057b2941333f73f519f4d6cc9"
+    },
+    {
+      "path": "sdk/ontology/actions/submitMemberApplication.ts",
+      "sha256": "caa19ec925bc7b5fadc65e6b149c910c4a57d699c024825d6505de45a1484180"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a565e0ebc267c6f8ca219312515cbacb20cd19ef36fd83c385e86822e072960a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4b2e19a940f950062f108cfc19584dd95f539699f1667ef70e487611a4976031"
+    },
+    {
+      "path": "sdk/ontology/objects/CertificationRecord.ts",
+      "sha256": "9aa5736d056139b9da408d69667924a57117e9d94b249bc9c6b179e10604da03"
+    },
+    {
+      "path": "sdk/ontology/objects/DisciplinaryReferral.ts",
+      "sha256": "cedb9f101075ee5e7ffdbacb36d4aaa9f3a3cc3f92ef52e5f5dd7010a6366b87"
+    },
+    {
+      "path": "sdk/ontology/objects/EthicsComplaint.ts",
+      "sha256": "fecd1535aef65acfecfac6e9b4d9061768358569047edf3201632dd8fad8bdc1"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernancePolicy.ts",
+      "sha256": "58dcc9f98f9688680788065b58f966201d414d829094a69a4ca79ced741a75d1"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "b6daea512ba82d25538ee88cb2d76cf32f08488dab867471605aad708c6f2e61"
+    },
+    {
+      "path": "sdk/ontology/objects/MemberApplication.ts",
+      "sha256": "9727a5a2be6519bf2e821b997de72a58dac23b2f49a95eca2c47a00413e2c8a9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

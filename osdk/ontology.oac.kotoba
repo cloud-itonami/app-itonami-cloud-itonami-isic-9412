@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9412
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.professionalmembershipassociation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9412")
+  (:iri-base "https://itonami.cloud/ns/professional-membership-association#")
+
+  (class :professional-membership-association/MemberApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-membership-association/DomainGovernedArtifact])
+    (:primary-key :professional-membership-association/entityId)
+    (:required [:professional-membership-association/entityId :professional-membership-association/applicantName :professional-membership-association/submissionDate :professional-membership-association/membershipTier :professional-membership-association/isProvisional])
+    (:invariant "A MemberApplication must have a completed JurisdictionAssessment with isCompliant=true before a CertificationRecord can be issued.")
+    (:meaning "Governs the lifecycle of member admission from application through jurisdiction assessment to certification issuance."))
+
+  (class :professional-membership-association/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-membership-association/DomainGovernedArtifact])
+    (:primary-key :professional-membership-association/entityId)
+    (:required [:professional-membership-association/entityId :professional-membership-association/jurisdictionCode :professional-membership-association/assessmentDate :professional-membership-association/complianceScore :professional-membership-association/isCompliant])
+    (:invariant "An EthicsComplaint must have isScreened=true before a DisciplinaryReferral can be created from it.")
+    (:meaning "Coordinates the screening and referral pipeline for ethics complaints against members."))
+
+  (class :professional-membership-association/EthicsComplaint
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-membership-association/DomainGovernedArtifact])
+    (:primary-key :professional-membership-association/entityId)
+    (:required [:professional-membership-association/entityId :professional-membership-association/complaintText :professional-membership-association/filedDate :professional-membership-association/severityLevel :professional-membership-association/isScreened])
+    (:invariant "At most one GovernancePolicy with isActive=true may govern any single EthicsComplaint or DisciplinaryReferral at a given point in time.")
+    (:meaning "Maintains the authoritative set of active governance policies that govern admission, ethics, and disciplinary procedures."))
+
+  (class :professional-membership-association/CertificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-membership-association/DomainGovernedArtifact])
+    (:primary-key :professional-membership-association/entityId)
+    (:required [:professional-membership-association/entityId :professional-membership-association/certificationName :professional-membership-association/issuedDate :professional-membership-association/expiryDate :professional-membership-association/isValid])
+    (:invariant "A CertificationRecord with isValid=false must have an expiryDate that is earlier than the current timestamp.")
+    (:meaning "Tracks the full lifecycle of a certification from issuance through validity to expiry."))
+
+  (class :professional-membership-association/DisciplinaryReferral
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-membership-association/DomainGovernedArtifact])
+    (:primary-key :professional-membership-association/entityId)
+    (:required [:professional-membership-association/entityId :professional-membership-association/referralReason :professional-membership-association/referralDate :professional-membership-association/externalBodyName :professional-membership-association/isFinalized])
+    (:invariant "No DisciplinaryReferral may have isFinalized=true unless its originating EthicsComplaint has severityLevel >= 3 and isScreened=true.")
+    (:meaning "Enforces the ISIC Rev.5 9412 domain invariants across all objectTypes ensuring regulatory compliance of the membership organization operatio"))
+
+  (class :professional-membership-association/GovernancePolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-membership-association/DomainGovernedArtifact])
+    (:primary-key :professional-membership-association/entityId)
+    (:required [:professional-membership-association/entityId :professional-membership-association/policyTitle :professional-membership-association/effectiveDate :professional-membership-association/revisionCount :professional-membership-association/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy document governing the operations of the membership organization, including admission criteria, ethics standards, and disciplinary procedures."))
+
+  (relation :professional-membership-association/memberApplicationAssessment
+    (:from :professional-membership-association/MemberApplication)
+    (:to :professional-membership-association/JurisdictionAssessment)
+    (:foreign-key :professional-membership-association/entityId))
+
+  (relation :professional-membership-association/ethicsComplaintReferral
+    (:from :professional-membership-association/EthicsComplaint)
+    (:to :professional-membership-association/DisciplinaryReferral)
+    (:foreign-key :professional-membership-association/entityId))
+
+  (relation :professional-membership-association/memberCertification
+    (:from :professional-membership-association/MemberApplication)
+    (:to :professional-membership-association/CertificationRecord)
+    (:foreign-key :professional-membership-association/entityId))
+
+  (relation :professional-membership-association/policyGovernsComplaint
+    (:from :professional-membership-association/GovernancePolicy)
+    (:to :professional-membership-association/EthicsComplaint)
+    (:foreign-key :professional-membership-association/entityId))
+
+  (relation :professional-membership-association/policyGovernsReferral
+    (:from :professional-membership-association/GovernancePolicy)
+    (:to :professional-membership-association/DisciplinaryReferral)
+    (:foreign-key :professional-membership-association/entityId))
+
+  (action :professional-membership-association/submit-member-application
+    (:target :professional-membership-association/MemberApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new member application record and sets isProvisional to true pending jurisdiction assessment."))
+
+  (action :professional-membership-association/complete-jurisdiction-assessment
+    (:target :professional-membership-association/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the outcome of a jurisdiction assessment including compliance score and compliance determination."))
+
+  (action :professional-membership-association/screen-ethics-complaint
+    (:target :professional-membership-association/EthicsComplaint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs initial screening of an ethics complaint and updates the isScreened flag."))
+
+  (action :professional-membership-association/issue-certification
+    (:target :professional-membership-association/CertificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new certification to a member, setting the issued date and validity status."))
+
+  (action :professional-membership-association/finalize-disciplinary-referral
+    (:target :professional-membership-association/DisciplinaryReferral)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a disciplinary referral as finalized after external body review is complete."))
+
+  (action :professional-membership-association/activate-governance-policy
+    (:target :professional-membership-association/GovernancePolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a governance policy to active status and increments the revision count."))
+
+)
