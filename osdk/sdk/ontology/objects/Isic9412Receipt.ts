@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
-import type { CertificationRecord } from './CertificationRecord.js';
+import type { Isic9412SchemeEntry } from './Isic9412SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MemberApplication {
+export namespace Isic9412Receipt {
   export type PropertyKeys =
-    | 'applicantName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isProvisional'
-    | 'membershipTier'
-    | 'submissionDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly certificationRecords: CertificationRecord.ObjectSet;
-    readonly jurisdictionAssessments: JurisdictionAssessment.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9412SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicantName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicantName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace MemberApplication {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,21 +70,39 @@ export namespace MemberApplication {
     /**
      *   property status: active
      *
-     *   display name: 'IsProvisional'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isProvisional: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'ReceiptId'
      */
-    readonly membershipTier: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submissionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace MemberApplication {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MemberApplication, MemberApplication.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9412Receipt, Isic9412Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberApplication.Props = keyof MemberApplication.Props,
-  > = $Osdk.Instance<MemberApplication, OPTIONS, K>;
+    K extends keyof Isic9412Receipt.Props = keyof Isic9412Receipt.Props,
+  > = $Osdk.Instance<Isic9412Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberApplication.Props = keyof MemberApplication.Props,
+    K extends keyof Isic9412Receipt.Props = keyof Isic9412Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MemberApplication extends $ObjectTypeDefinition {
+export interface Isic9412Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MemberApplication';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9412Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MemberApplication.ObjectSet;
-    props: MemberApplication.Props;
-    linksType: MemberApplication.Links;
-    strictProps: MemberApplication.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MemberApplication';
-    description: 'A prospective applicant seeking admission to a professional membership organization.';
-    displayName: 'Member Application';
+    objectSet: Isic9412Receipt.ObjectSet;
+    props: Isic9412Receipt.Props;
+    linksType: Isic9412Receipt.Links;
+    strictProps: Isic9412Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9412Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9412.';
+    displayName: 'ISIC-9412 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface MemberApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certificationRecords: $ObjectMetadata.Link<CertificationRecord, true>;
-      jurisdictionAssessments: $ObjectMetadata.Link<JurisdictionAssessment, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic9412SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicantName'
+       *   display name: 'CanonicalTargetId'
        */
-      applicantName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +193,6 @@ export interface MemberApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,21 +205,39 @@ export interface MemberApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProvisional'
+       *   display name: 'OntologyVerificationState'
        */
-      isProvisional: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'ReceiptId'
        */
-      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      submissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface MemberApplication extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MemberApplication';
+    rid: 'ri.Isic9412Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MemberApplication = {
+export const Isic9412Receipt = {
   type: 'object',
-  apiName: 'MemberApplication',
+  apiName: 'Isic9412Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MemberApplication',
+    rid: 'ri.Isic9412Receipt',
   },
-} satisfies MemberApplication & { internalDoNotUseMetadata: { rid: string } } as MemberApplication;
+} satisfies Isic9412Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9412Receipt;
